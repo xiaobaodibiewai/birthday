@@ -81,7 +81,7 @@
     el.addEventListener('error', () => { if (!tried){ tried = true; el.src = name; } });
     el.src = CDN + name;
   }
-  wire(intro, 'intro.mp4');
+  wire(intro, 'intro2.mp4');
   wire(loopV, 'loop.mp4');
   wire(song, 'song.mp3');
 
@@ -97,25 +97,28 @@
     else { loopV.addEventListener('playing', swap, {once:true}); setTimeout(swap, 3000); }
   }
 
+  let tries = 0;
+  function playIntro(){
+    const p = intro.play();
+    if (p && p.catch) p.catch(()=>{ if (tries++ < 3) setTimeout(playIntro, 400); });
+  }
   function begin(){
     if (started) return; started = true;
     gate.classList.add('hide');
     intro.classList.add('on');
-    // 音乐：同一个手势里播放，手机上才不会被拦
-    song.volume = 0.95;
-    song.play().catch(()=>{});
-    const p = intro.play();
-    if (p && p.catch) p.catch(()=>{ /* 若仍被拦，等用户再点 */ });
-    snd.classList.add('on');
-    // 片头快结束时再加载循环视频，避免和片头抢带宽
-    intro.addEventListener('timeupdate', () => {
-      if (!loopV.classList.contains('on') && intro.duration && intro.duration - intro.currentTime < 1.2){
-        try { loopV.load(); } catch(e){}
-      }
-    });
-    setTimeout(()=>{ if (!loopV.classList.contains('on')) toLoop(); }, 30000);
+    // 先挂监听，再播：视频真正开播后才起音乐（避免 iOS 上音频把视频顶住）
+    intro.addEventListener('playing', () => {
+      if (!song.started){ song.started = true; song.volume = 0.95; song.play().catch(()=>{}); }
+      snd.classList.add('on');
+    }, {once:true});
+    playIntro();                       // 先让视频动起来
+    // 看门狗：8 秒还没播起来就直接切蛋糕，至少不卡住
+    setTimeout(()=>{ if (!started_ok() ) toLoop(); }, 8000);
   }
+  function started_ok(){ try { return intro.currentTime > 0.3; } catch(e){ return false; } }
 
+  intro.addEventListener('stalled', () => { if (started) playIntro(); });
+  intro.addEventListener('waiting', () => { if (started) setTimeout(playIntro, 500); });
   intro.addEventListener('ended', toLoop);
   gate.addEventListener('click', begin);
 
