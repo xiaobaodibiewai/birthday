@@ -1,47 +1,58 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B1026">
 <title>陈良荣 · 19 岁生日快乐</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  html,body{height:100%;background:#05060c;overflow:hidden}
-  #stage{position:relative;width:100%;height:100%;display:grid;place-items:center;background:#0B1026 url(poster.jpg) center/contain no-repeat}
+  html,body{height:100%;background:#05060c;overflow:hidden;-webkit-tap-highlight-color:transparent}
+  #stage{position:relative;width:100%;height:100%;display:grid;place-items:center;background:#0B1026}
   video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0B1026;
-        transition:opacity .9s ease}
-  #loop{opacity:0}
+        transition:opacity .8s ease}
+  #loop{opacity:0;background:#0B1026 url(poster.jpg) center/contain no-repeat}
   #loop.on{opacity:1}
-  #intro.off{opacity:0}
+  #intro{opacity:0}
+  #intro.on{opacity:1}
   .veil{position:absolute;left:0;right:0;bottom:0;height:34%;pointer-events:none;
         background:linear-gradient(180deg,rgba(5,6,12,0) 0%,rgba(5,6,12,.55) 55%,rgba(5,6,12,.92) 100%)}
-  .cap{position:absolute;left:0;right:0;bottom:4.5vh;text-align:center;pointer-events:none;
+  .cap{position:absolute;left:0;right:0;bottom:4.5vh;text-align:center;pointer-events:none;z-index:10;
        font-family:"Songti SC","STSong","Hiragino Mincho ProN",serif}
-  .cap .top{font-family:"Snell Roundhand","Zapfino",cursive;font-size:clamp(16px,3.4vw,24px);
+  .cap .top{font-family:"Snell Roundhand","Zapfino",cursive;font-size:clamp(15px,3.2vw,22px);
             color:#e9c877;letter-spacing:.06em;opacity:.95}
-  .cap .name{margin-top:.12em;font-size:clamp(30px,7.4vw,52px);font-weight:600;letter-spacing:.26em;
+  .cap .name{margin-top:.1em;font-size:clamp(28px,7vw,48px);font-weight:600;letter-spacing:.26em;
              padding-left:.26em;
              background:linear-gradient(100deg,#d8a53f 12%,#fff3cf 32%,#f7d98d 46%,#d8a53f 66%,#fff3cf 84%,#d8a53f 100%);
              background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
              filter:drop-shadow(0 2px 10px rgba(0,0,0,.55)) drop-shadow(0 0 22px rgba(246,217,146,.35));
              animation:shine 5s linear infinite}
   @keyframes shine{to{background-position:220% center}}
-  .cap .sub{margin-top:.55em;display:flex;align-items:center;justify-content:center;gap:.9em;
-            font-size:clamp(10px,2.2vw,13px);letter-spacing:.55em;color:#f3e6c8;padding-left:.55em}
-  .cap .sub::before,.cap .sub::after{content:"";width:clamp(22px,6vw,54px);height:1px;
+  .cap .sub{margin-top:.5em;display:flex;align-items:center;justify-content:center;gap:.9em;
+            font-size:clamp(9px,2vw,12px);letter-spacing:.55em;color:#f3e6c8;padding-left:.55em}
+  .cap .sub::before,.cap .sub::after{content:"";width:clamp(20px,6vw,50px);height:1px;
             background:linear-gradient(90deg,transparent,#e9c877,transparent)}
-  .cap .from{margin-top:.9em;font-size:clamp(9px,1.9vw,11px);letter-spacing:.4em;color:#9fb0cc;opacity:.9}
-  #snd{position:absolute;right:14px;top:14px;z-index:6;width:42px;height:42px;border-radius:50%;
-       border:1px solid rgba(246,217,146,.55);background:rgba(10,12,24,.55);color:#F6D992;font-size:16px;
-       cursor:pointer;backdrop-filter:blur(6px);display:grid;place-items:center}
-  #snd.pulse{animation:pulse 1.8s ease-in-out infinite}
-  @keyframes pulse{50%{transform:scale(1.08);box-shadow:0 0 0 6px rgba(246,217,146,.12)}}
-  #load{position:absolute;left:0;right:0;top:46%;text-align:center;color:#8f9bb3;
-        font-size:11px;letter-spacing:.4em;transition:opacity .6s}
-  #load.hide{opacity:0}
+  .cap .from{margin-top:.8em;font-size:clamp(8px,1.8vw,10px);letter-spacing:.4em;color:#9fb0cc;opacity:.9}
+  /* 首屏：封面 + 点击开启（手机上必须有一次点击，音乐才允许播放） */
+  #gate{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;
+        justify-content:center;gap:18px;background:#0B1026 url(poster.jpg) center/contain no-repeat;
+        transition:opacity .8s}
+  #gate.hide{opacity:0;pointer-events:none}
+  #gate::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 50%,rgba(5,6,12,.15),rgba(5,6,12,.82))}
+  .play{position:relative;z-index:2;width:74px;height:74px;border-radius:50%;display:grid;place-items:center;
+        color:#f6d992;font-size:24px;border:1px solid rgba(246,217,146,.65);
+        background:rgba(10,12,24,.35);backdrop-filter:blur(4px);
+        box-shadow:0 0 0 0 rgba(246,217,146,.35);animation:ring 2.2s ease-out infinite}
+  @keyframes ring{0%{box-shadow:0 0 0 0 rgba(246,217,146,.35)}70%{box-shadow:0 0 0 22px rgba(246,217,146,0)}100%{box-shadow:0 0 0 0 rgba(246,217,146,0)}}
+  .gt{position:relative;z-index:2;font-size:14px;letter-spacing:.4em;color:#f3e6c8;margin-top:26vh}
+  .gs{position:relative;z-index:2;font-size:10px;letter-spacing:.24em;color:#9fb0cc}
+  #snd{position:absolute;right:14px;top:14px;z-index:6;width:40px;height:40px;border-radius:50%;
+       border:1px solid rgba(246,217,146,.5);background:rgba(10,12,24,.55);color:#F6D992;font-size:15px;
+       cursor:pointer;backdrop-filter:blur(6px);display:grid;place-items:center;opacity:0;transition:opacity .6s}
+  #snd.on{opacity:1}
 </style></head>
 <body>
 <div id="stage">
-  <video id="intro" autoplay muted playsinline preload="auto"></video>
-  <video id="loop" muted playsinline loop preload="auto" poster="poster.jpg"></video>
+  <video id="intro" muted playsinline preload="auto"></video>
+  <video id="loop" muted playsinline loop preload="none"></video>
   <div class="veil"></div>
   <div class="cap">
     <div class="top">Happy 19th</div>
@@ -49,56 +60,71 @@
     <div class="sub">生 日 快 乐</div>
     <div class="from">LCX · HWS · ZYT</div>
   </div>
-  <canvas id="fx" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
-  <div id="load">加 载 中</div>
   <button id="snd" title="声音">♪</button>
-  <audio id="song" loop preload="none"></audio>
+  <div id="gate">
+    <div class="play">▶</div>
+    <div class="gt">轻触开启</div>
+    <div class="gs">BEST WITH SOUND</div>
+  </div>
+  <audio id="song" loop preload="auto"></audio>
 </div>
 <script>
-  // 媒体走 jsDelivr CDN（快），失败自动回落到仓库同目录
   const CDN = "https://cdn.jsdelivr.net/gh/xiaobaodibiewai/birthday@main/";
   const intro = document.getElementById('intro'),
         loopV = document.getElementById('loop'),
         song  = document.getElementById('song'),
-        snd   = document.getElementById('snd'),
-        load  = document.getElementById('load');
+        gate  = document.getElementById('gate'),
+        snd   = document.getElementById('snd');
 
   function wire(el, name){
     let tried = false;
-    el.addEventListener('error', () => {
-      if (tried) return; tried = true; el.src = name;
-    });
+    el.addEventListener('error', () => { if (!tried){ tried = true; el.src = name; } });
     el.src = CDN + name;
   }
   wire(intro, 'intro.mp4');
   wire(loopV, 'loop.mp4');
-  // 音乐延迟加载，点按钮时再拉
-  let songReady = false;
+  wire(song, 'song.mp3');
 
-  intro.addEventListener('canplay', () => load.classList.add('hide'));
-  intro.addEventListener('playing', () => load.classList.add('hide'));
-  setTimeout(()=>load.classList.add('hide'), 4000);
+  let started = false;
 
   function toLoop(){
     if (loopV.classList.contains('on')) return;
-    loopV.currentTime = 0;
-    loopV.play().catch(()=>{});
     loopV.classList.add('on');
-    intro.classList.add('off');
+    try { loopV.currentTime = 0; } catch(e){}
+    loopV.play().catch(()=>{});
+    const swap = () => { intro.classList.remove('on'); snd.classList.add('on'); };
+    if (loopV.readyState >= 2) swap();
+    else { loopV.addEventListener('playing', swap, {once:true}); setTimeout(swap, 3000); }
   }
-  intro.addEventListener('ended', toLoop);
-  setTimeout(()=>{ if(!loopV.classList.contains('on')) toLoop(); }, 7000);
 
-  function startSong(){
-    if (!songReady){ songReady = true; wire(song, 'song.mp3'); }
-    song.volume = 0.9;
-    song.play().then(()=>snd.classList.remove('pulse'))
-              .catch(()=>snd.classList.add('pulse'));
+  function begin(){
+    if (started) return; started = true;
+    gate.classList.add('hide');
+    intro.classList.add('on');
+    // 音乐：同一个手势里播放，手机上才不会被拦
+    song.volume = 0.95;
+    song.play().catch(()=>{});
+    const p = intro.play();
+    if (p && p.catch) p.catch(()=>{ /* 若仍被拦，等用户再点 */ });
+    snd.classList.add('on');
+    // 片头快结束时再加载循环视频，避免和片头抢带宽
+    intro.addEventListener('timeupdate', () => {
+      if (!loopV.classList.contains('on') && intro.duration && intro.duration - intro.currentTime < 1.2){
+        try { loopV.load(); } catch(e){}
+      }
+    });
+    setTimeout(()=>{ if (!loopV.classList.contains('on')) toLoop(); }, 30000);
   }
-  snd.addEventListener('click', () => {
-    if (song.paused) { startSong(); snd.textContent = '♪'; }
+
+  intro.addEventListener('ended', toLoop);
+  gate.addEventListener('click', begin);
+
+  snd.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (song.paused) { song.play(); snd.textContent = '♪'; }
     else { song.pause(); snd.textContent = '✕'; }
   });
-  document.addEventListener('click', () => { if (song.paused) startSong(); }, {once:true});
-  setTimeout(()=>snd.classList.add('pulse'), 1200);
+
+  // 任意点击都可以补开音乐（防止个别浏览器拦截）
+  document.addEventListener('click', () => { if (song.paused) song.play().catch(()=>{}); });
 </script></body></html>
